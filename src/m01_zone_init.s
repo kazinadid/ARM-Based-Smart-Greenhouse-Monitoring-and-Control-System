@@ -1,4 +1,7 @@
-AREA    ConstData, DATA, READONLY
+GET     constants.s
+                EXPORT  init_zones
+
+                AREA    ConstData, DATA, READONLY
 
 Zone1Name   	DCB "Zone 1", 0
 Zone2Name   	DCB "Zone 2", 0
@@ -76,8 +79,12 @@ init_zone_loop
 				STRH    R7, [R0, #Z_FILT_T]
 				STRB    R7, [R0, #Z_IRR_STATE]
 				STRH    R7, [R0, #Z_IRR_CNT]
+				STRB    R7, [R0, #Z_HUM]
+				STRB    R7, [R0, #Z_MOIST]
+				STR     R7, [R0, #Z_ENERGY]
+				STR     R7, [R0, #Z_ENERGY + 4]
 
-				ADD     R0, R0, #ZONE_SIZE      ; Next zone record (+32 bytes)
+				ADD     R0, R0, #ZONE_SIZE      ; Next zone record (+40 bytes)
 				ADDS    R2, R2, #1
 				CMP     R2, #NUM_ZONES
 				BLO     init_zone_loop
@@ -91,3 +98,5 @@ clear_filt_loop
 				BNE     clear_filt_loop
 
 				POP     {R4-R7, PC}
+
+                END
