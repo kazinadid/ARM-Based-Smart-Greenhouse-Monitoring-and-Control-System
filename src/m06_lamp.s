@@ -1,4 +1,3 @@
-
 ;=====================================================================
 ; GreenSense-32  -  Module 6 : Lamp Schedule
 ;=====================================================================
@@ -47,7 +46,7 @@ WindowLoop
         ORRHI   r6, r6, r7              ; wraps  : either is enough
 
         ORR     r12, r12, r6
-        SUBS    r5, r5, #100
+        SUBS    r5, r5, #1
         BNE     WindowLoop
 
         ; --- lamp stays off if there is enough natural light ---
